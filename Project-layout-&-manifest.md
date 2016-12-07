@@ -71,6 +71,7 @@ To clarify what some of the route options do:
 * **method** - The HTTP method that this route should bind to. Example options are `GET`/`POST`, but these can also be combined in an array as: `'method' => array('GET', 'POST')`
 * **domain** - The hostname this url should bind to. This defaults to a wildcard so that it listens to whatever hostname comes in. Useful if this site is functional on multiple (sub-)domains.
 * **content-type** - The class name that is used to wrap the respone from the controller.
+* **authentication** - See the Authentication block below.
 
 # Dynamic paths
 The path argument of routes has support for some variable or variadic arguments, for example:
@@ -80,3 +81,11 @@ In this example the third part of the URL is variable, and the routing will matc
 
 #### `'path' => '/download/...'`
 A variadic argument such as this must always be the last part of the URL. This argument accepts a dynamic amount of arguments, which will later be passed to the controller as an array. (Every segment as indicated by the forward slash will be its own array value).
+
+# Authentication
+This route option is only used if `Config#authentication_enabled` is set to `true`.
+This option can take several different types of arguments, some are:
+* `false` - This page does not require any authentication (default value).
+* `true` - This page requires the user to be logged in.
+* callable - Any callable function, two array arguments will be passed, the current route options and secondly the passed parameters. This function can return false (access denied), true (access allowed) or any class that extends `\SmoothPHP\Framework\Flow\Responses\Response`.
+* (TODO) A permission name - This page requires the logged in user to have this permission.
