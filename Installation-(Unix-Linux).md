@@ -7,7 +7,7 @@ This page uses some paths as examples to explain where files *could* be located,
 All examples in this document will follow these paths.
 
 # Download
-It is recommended to clone this GitHub page as your working area.
+It is recommended to clone this GitHub repository as your working area.
 
 For example,
 ```
