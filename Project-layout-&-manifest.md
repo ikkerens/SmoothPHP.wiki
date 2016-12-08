@@ -88,4 +88,4 @@ This option can take several different types of arguments, some are:
 * `false` - This page does not require any authentication (default value).
 * `true` - This page requires the user to be logged in.
 * callable - Any callable function, two array arguments will be passed, the current route options and secondly the passed parameters. This function can return false (access denied), true (access allowed) or any class that extends `\SmoothPHP\Framework\Flow\Responses\Response`.
-* (TODO) A permission name - This page requires the logged in user to have this permission.
+* Permission name or array of permissions - Every listed permission in this argument will be required to access this page.
