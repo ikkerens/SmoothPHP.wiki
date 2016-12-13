@@ -65,5 +65,9 @@ As you can see this config points to the `public` directory of the working direc
 In a production environment there are some optional optimizations to be made. The two most notable:
 * **The php_apc(u) module** - SmoothPHP takes full advantage of this module by caching runtime components of the framework.
 * **The debug flag**
-  * At the time of writing you can find the following line of code on index.php, line 14: `define('__DEBUG__', true);`
-  * By changing this parameter to false, caching will be more aggressive on the framework. For example: `define('__DEBUG__', false);`
+  * At the time of writing you can find the following line of code on index.php, line 14: `define('__ENV__', 'dev');`
+  * By changing this parameter to 'prod', caching will be more aggressive on the framework. For example: `define('__ENV__', 'prod');`
+  * The __ENV__ define can hold 3 values:
+    * **'dev'** - Disables almost all caching (except image resizing and template compilation)
+    * **'debug'** - Has all caching methods enabled, but still outputs errors to the browser.
+    * **'prod'** - Has all caching methods enabled, but will no longer output errors to the browser.
