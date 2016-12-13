@@ -1,0 +1,1 @@
+This wiki is part of the [SmoothPHP Project](https://github.com/Ikkerens/SmoothPHP) and is entirely licensed under [The MIT License](https://github.com/Ikkerens/SmoothPHP/blob/master/License.md).
